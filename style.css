@@ -1,0 +1,92 @@
+/* Global styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #111;
+  color: #fff;
+}
+
+header {
+  background-color: #222;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #f00;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+/* Main content */
+main {
+  display: flex;
+  flex-direction: row;
+  padding: 40px;
+  justify-content: center;
+  gap: 40px;
+}
+
+.poster img {
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #f00;
+}
+
+.description {
+  max-width: 500px;
+}
+
+.description h2 {
+  font-size: 26px;
+  color: #f00;
+}
+
+.watch-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #f00;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.watch-btn:hover {
+  background-color: #ff4444;
+}
+
+/* Trailer Page */
+.trailer-page {
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+}
+
+video {
+  width: 80%;
+  max-width: 800px;
+  border: 4px solid #f00;
+  border-radius: 10px;
+}
+
+/* Footer */
+footer {
+  background-color: #222;
+  padding: 10px;
+  text-align: center;
+  color: #888;
+}

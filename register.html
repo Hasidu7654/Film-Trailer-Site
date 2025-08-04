@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TrailerCraft</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      :root {
+        --primary: #e94560;
+        --primary-dark: #d13354;
+        --secondary: #1a1a2e;
+        --accent: #d5d75f;
+        --light: #f4f4f4;
+        --gray: #808080;
+        --white: #ffffff;
+        --error: #f44336;
+        --success: #4caf50;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', 'Arial', sans-serif;
+      }
+      body {
+        font-family: 'Poppins', 'Arial', sans-serif;
+        line-height: 1.6;
+        background-color: var(--light);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .navbar {
+        background: var(--secondary);
+        color: var(--white);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      }
+      .nav-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--white);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+      }
+      .logo i {
+        color: var(--primary);
+        margin-right: 10px;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+      .nav-links li {
+        margin-left: 2rem;
+      }
+      .nav-links a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        bottom: -5px;
+        left: 0;
+        transition: width 0.3s;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--white);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .register-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+        padding: 2rem;
+      }
+      .form-container {
+        width: 100%;
+        max-width: 500px;
+        background: var(--white);
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        padding: 2.5rem;
+        margin: 2rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .form-header h2 {
+        color: var(--secondary);
+        margin-bottom: 10px;
+      }
+      .form-header p {
+        color: #6c757d;
+      }
+      .form-group {
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #495057;
+      }
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--gray);
+        border-radius: 6px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(233,69,96,0.2);
+      }
+      .error-message {
+        color: var(--error);
+        font-size: 14px;
+        margin-top: 5px;
+        display: none;
+      }
+      .form-group.error .error-message {
+        display: block;
+      }
+      .form-group.error .form-control {
+        border-color: var(--error);
+      }
+      .form-group.success .form-control {
+        border-color: var(--success);
+      }
+      .password-strength {
+        height: 4px;
+        background: #e9ecef;
+        border-radius: 2px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .strength-meter {
+        height: 100%;
+        width: 0;
+        background: #adb5bd;
+        transition: width 0.3s, background 0.3s;
+      }
+      .btn {
+        width: 100%;
+        padding: 14px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      .btn:hover {
+        background-color: var(--primary-dark);
+      }
+      .form-footer {
+        text-align: center;
+        margin-top: 20px;
+        color: #6c757d;
+      }
+      .form-footer a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .form-footer a:hover {
+        text-decoration: underline;
+      }
+      .show-password {
+        position: absolute;
+        right: 15px;
+        top: 40px;
+        cursor: pointer;
+        color: #6c757d;
+        font-size: 14px;
+      }
+      footer {
+        background: var(--secondary);
+        color: var(--white);
+        padding: 3rem 0 1rem;
+        width: 100%;
+        flex-shrink: 0;
+        margin-top: auto;
+        box-sizing: border-box;
+      }
+      .footer-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+      .footer-col h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .footer-col h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 2px;
+        background: var(--primary);
+      }
+      .footer-col p {
+        margin-bottom: 1rem;
+        color: #bbb;
+      }
+      .footer-links {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+      .footer-links a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        margin-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: #bbb;
+        font-size: 0.9rem;
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 70px);
+          background: var(--secondary);
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding-top: 2rem;
+          transition: left 0.3s;
+        }
+        .nav-links.show {
+          left: 0;
+        }
+        .nav-links li {
+          margin: 1rem 0;
+        }
+        .mobile-menu-btn {
+          display: block;
+        }
+        .form-container {
+          padding: 1.5rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 1.5rem;
+        }
+        .form-header h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-film"></i>
+        <span>TrailerCraft</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="view.html">Trailers</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#request">Request</a></li>
+        
+      </ul>
+    </div>
+  </nav>
+
+  <section class="register-section">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Create Your Account</h2>
+        <p>Join our community today</p>
+      </div>
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" class="form-control" placeholder="Enter your full name" required>
+          <div class="error-message">Please enter your full name</div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+          <div class="error-message">Please enter a valid email address</div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number (Optional)</label>
+          <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Create a password" required>
+          <span class="show-password" onclick="togglePassword('password')">Show</span>
+          <div class="password-strength">
+            <div class="strength-meter" id="passwordStrength"></div>
+          </div>
+          <div class="error-message">Password must be at least 8 characters</div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Repeat your password" required>
+          <span class="show-password" onclick="togglePassword('confirmPassword')">Show</span>
+          <div class="error-message">Passwords do not match</div>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="terms" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+          <div class="error-message">You must accept the terms</div>
+        </div>
+        <button type="submit" class="btn">Register</button>
+        <div class="form-footer">
+          Already have an account? <a href="login.html">Sign In</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>TrailerCraft</h3>
+        <p>Professional trailer creation services for filmmakers of all levels. We help bring your vision to the screen.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="view.html">Trailers</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#request">Request Form</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="#">Theatrical Trailers</a></li>
+          <li><a href="#">Teaser Trailers</a></li>
+          <li><a href="#">TV Spots</a></li>
+          <li><a href="#">Social Media Clips</a></li>
+          <li><a href="#">Trailer Consultation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Film Street, Cinema City</p>
+        <p><i class="fas fa-phone"></i> +94701235187</p>
+        <p><i class="fas fa-envelope"></i> info@trailercraft.com</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2023 TrailerCraft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    if (mobileMenuBtn && navLinks) {
+      mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+        mobileMenuBtn.innerHTML = navLinks.classList.contains('show') 
+          ? '<i class="fas fa-times"></i>' 
+          : '<i class="fas fa-bars"></i>';
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('show');
+          mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+    }
+    // Password strength indicator
+    document.getElementById('password').addEventListener('input', function(e) {
+      const password = e.target.value;
+      const strengthMeter = document.getElementById('passwordStrength');
+      let strength = 0;
+      if (password.length >= 8) strength += 1;
+      if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 1;
+      if (password.match(/[0-9]/)) strength += 1;
+      if (password.match(/[^a-zA-Z0-9]/)) strength += 1;
+      const width = strength * 25;
+      let color = '#dc3545'; // red
+      if (strength > 2) color = '#ffc107'; // yellow
+      if (strength > 3) color = '#28a745'; // green
+      strengthMeter.style.width = width + '%';
+      strengthMeter.style.background = color;
+    });
+    // Toggle password visibility
+    function togglePassword(fieldId) {
+      const field = document.getElementById(fieldId);
+      const toggle = field.nextElementSibling;
+      if (field.type === 'password') {
+        field.type = 'text';
+        toggle.textContent = 'Hide';
+      } else {
+        field.type = 'password';
+        toggle.textContent = 'Show';
+      }
+    }
+    // Form validation
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+      // Validate full name
+      const fullname = document.getElementById('fullname');
+      if (fullname.value.trim() === '') {
+        fullname.parentElement.classList.add('error');
+        isValid = false;
+      } else {
+        fullname.parentElement.classList.remove('error');
+      }
+      // Validate email
+      const email = document.getElementById('email');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value)) {
+        email.parentElement.classList.add('error');
+        isValid = false;
+      } else {
+        email.parentElement.classList.remove('error');
+      }
+      // Validate password
+      const password = document.getElementById('password');
+      if (password.value.length < 8) {
+        password.parentElement.classList.add('error');
+        isValid = false;
+      } else {
+        password.parentElement.classList.remove('error');
+      }
+      // Validate confirm password
+      const confirmPassword = document.getElementById('confirmPassword');
+      if (confirmPassword.value !== password.value) {
+        confirmPassword.parentElement.classList.add('error');
+        isValid = false;
+      } else {
+        confirmPassword.parentElement.classList.remove('error');
+      }
+      // Validate terms checkbox
+      const terms = document.getElementById('terms');
+      if (!terms.checked) {
+        terms.parentElement.parentElement.classList.add('error');
+        isValid = false;
+      } else {
+        terms.parentElement.parentElement.classList.remove('error');
+      }
+      if (isValid) {
+        // --- LocalStorage Registration Logic ---
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        // Check if email already exists
+        if (users.some(u => u.email === email.value)) {
+          email.parentElement.classList.add('error');
+          email.parentElement.querySelector('.error-message').textContent = 'Email already registered';
+          return;
+        }
+        // Save new user
+        users.push({
+          fullname: fullname.value,
+          email: email.value,
+          phone: document.getElementById('phone').value,
+          password: password.value
+        });
+        localStorage.setItem('users', JSON.stringify(users));
+        alert('Registration successful! You can now log in.');
+        window.location.href = 'login.html';
+      }
+    });
+  </script>
+</body>
+</html>

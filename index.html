@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Trailer Creation Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+       
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+body {
+    font-family: 'Poppins', 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4; 
+    color: #333; 
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+        
+        /* Navigation */
+        .navbar {
+            background: #1a1a2e;
+            color: #fff; 
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff; 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: #e94560; 
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: #fff; /* 8 */
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #e94560; /* 1 */
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #e94560; /* 1 */
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff; /* 8 */
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.9)), 
+                        url('header.avif') no-repeat center center/cover;
+            color: #fff; /* 8 */
+            padding: 2rem 0;
+            text-align: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .header-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: #e94560; /* 1 */
+            color: #fff; /* 8 */
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: #d13354; /* 2 */
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff; /* 8 */
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background: #fff; /* 8 */
+            color: #1a1a2e; /* 3 */
+        }
+        
+/* Main Content */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 3rem auto;
+    flex: 1 0 auto;
+}
+        
+        /* Services Section */
+        .services {
+            margin: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1a1a2e; /* 3 */
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: #e94560; /* 1 */
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: #fff; /* 8 */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e; /* 3 */
+        }
+        
+        .service-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e94560; /* 1 */
+        }
+        
+        /* Form Section */
+        .service-form {
+            background: #fff; /* 8 */
+            padding: 2rem;
+            margin: 4rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a2e; /* 3 */
+        }
+        
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd; /* 7 */
+            border-radius: 5px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #e94560; /* 1 */
+        }
+        
+        .language-toggle {
+            text-align: right;
+            margin: 1rem 0;
+        }
+        
+        .language-toggle button {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 5px 10px;
+            margin-left: 5px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .language-toggle button.active {
+            font-weight: bold;
+            color: #e94560; /* 1 */
+            border-bottom: 2px solid #e94560; /* 1 */
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin: 4rem 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: #fff; /* 8 */
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(233, 69, 96, 0.1); /* 1 with opacity */
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: #555;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: #1a1a2e; /* 3 */
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Comments Section */
+        .comments-section {
+            margin: 4rem 0;
+        }
+        
+        .comment-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .comment-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .comment {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-user {
+            display: flex;
+            align-items: center;
+        }
+        
+        .comment-user .user-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a1a2e; /* 3 */
+            color: #fff; /* 8 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        
+        .comment-user h4 {
+            color: #1a1a2e; /* 3 */
+        }
+        
+        .comment-date {
+            color: #777;
+            font-size: 0.8rem;
+        }
+        
+        .comment-text {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+footer {
+    background: #1a1a2e; /* 3 */
+    color: #fff; /* 8 */
+    padding: 3rem 0 1rem;
+    width: 100%;
+    flex-shrink: 0;
+}
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: #e94560; /* 1 */
+        }
+        
+        .footer-col p {
+            margin-bottom: 1rem;
+            color: #bbb;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #e94560; /* 1 */
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: #fff; /* 8 */
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #e94560; /* 1 */
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: #1a1a2e; /* 3 */
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.3s;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 1rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .btn-group {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-film"></i>
+                <span>TrailerCraft</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+               <li><a href="aboutus.html">About Us</a></li>
+               <li><a href="view.html">Trailers</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#request">Request</a></li>
+                 <li><a href="login.html">Login</a></li>
+                
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header/Hero Section -->
+    <header id="home">
+        <div class="header-content">
+            <h1>Bring Your Film to Life</h1>
+            <p>Professional trailer creation services that capture the essence of your story and captivate your audience</p>
+            <div class="btn-group">
+                <a href="#request" class="btn">Request Now</a>
+                <a href="#services" class="btn btn-outline">Our Services</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="services1.avif"alt="Tratrical Trailer">
+                    </div>
+                    <div class="service-content">
+                        <h3>Theatrical Trailer</h3>
+                        <p>Full-length trailers designed for cinema release that build maximum anticipation for your film.</p>
+                        <p class="service-price">From $700</p>
+                        <a href="#request" class="btn">Request Service</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="services2.avif" alt="Teaser Trailer">
+                    </div>
+                    <div class="service-content">
+                        <h3>Teaser Trailer</h3>
+                        <p>Short, intriguing previews that generate early buzz without revealing too much about your film.</p>
+                        <p class="service-price">From $400</p>
+                        <a href="#request" class="btn">Request Service</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="services3.avif" alt="TV Spot">
+                    </div>
+                    <div class="service-content">
+                        <h3>TV Spot</h3>
+                        <p>Concise 15-30 second trailers optimized for television advertising campaigns.</p>
+                        <p class="service-price">From $300</p>
+                        <a href="#request" class="btn">Request Service</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    
+        <!-- Request Form Section -->
+        <section id="request" class="service-form">
+            <div class="language-toggle">
+                <button class="active" onclick="changeLanguage('en')">English</button>
+                <button onclick="changeLanguage('si')">සිංහල</button>
+            </div>
+            
+            <h2 id="form-title">Request Trailer Creation</h2>
+            <form id="trailer-request-form">
+                <div class="form-group">
+                    <label for="name" id="name-label">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" id="email-label">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="film-title" id="film-title-label">Film Title</label>
+                    <input type="text" id="film-title" name="film-title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="film-length" id="film-length-label">Film Length (minutes)</label>
+                    <input type="number" id="film-length" name="film-length" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trailer-length" id="trailer-length-label">Desired Trailer Length</label>
+                    <select id="trailer-length" name="trailer-length">
+                        <option value="30">30 seconds</option>
+                        <option value="60">1 minute</option>
+                        <option value="90">1.5 minutes</option>
+                        <option value="120">2 minutes</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="film-details" id="film-details-label">Film Details/Description</label>
+                    <textarea id="film-details" name="film-details" rows="5" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-requests" id="special-requests-label">Special Requests/Style Preferences</label>
+                    <textarea id="special-requests" name="special-requests" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="budget" id="budget-label">Budget Range</label>
+                    <select id="budget" name="budget">
+                        <option value="basic">Basic ($100-$300)</option>
+                        <option value="standard">Standard ($300-$700)</option>
+                        <option value="premium">Premium ($700-$1500)</option>
+                        <option value="custom">Custom (Contact for quote)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comments" id="comments-label">Additional Comments</label>
+                    <textarea id="comments" name="comments" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="btn" id="submit-btn">Submit Request</button>
+            </form>
+        </section>
+        
+        <!-- Comments Section -->
+        <section class="comments-section" id="comments">
+            <div class="section-title">
+                <h2 id="comments-title">Customer Comments</h2>
+            </div>
+            
+            <div class="comment-form">
+                <div class="form-group">
+                    <label for="comment-text" id="comment-label">Leave a Comment</label>
+                    <textarea id="comment-text" name="comment-text" rows="3" placeholder="Share your thoughts about our services..."></textarea>
+                </div>
+                <button class="btn" id="comment-btn">Post Comment</button>
+            </div>
+            
+            <div class="comment-list">
+                <!-- Sample comments -->
+                <div class="comment">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <div class="user-img">JD</div>
+                            <h4>John Doe</h4>
+                        </div>
+                        <span class="comment-date">June 15, 2023</span>
+                    </div>
+                    <p class="comment-text">The team at TrailerCraft did an amazing job with our short film trailer. They really understood the mood we were going for and delivered beyond our expectations.</p>
+                </div>
+                
+                <div class="comment">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <div class="user-img">AS</div>
+                            <h4>Anita Silva</h4>
+                        </div>
+                        <span class="comment-date">May 28, 2023</span>
+                    </div>
+                    <p class="comment-text">Fast turnaround and professional service. Our documentary trailer got great feedback at the festival screenings. Will definitely work with them again!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>TrailerCraft</h3>
+                <p>Professional trailer creation services for filmmakers of all levels. We help bring your vision to the screen.</p>
+                
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                      <li><a href="aboutus.html">About Us</a></li>
+                      <li><a href="view.html">Trailers</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#request">Request Form</a></li>
+                  
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Theatrical Trailers</a></li>
+                    <li><a href="#">Teaser Trailers</a></li>
+                    <li><a href="#">TV Spots</a></li>
+                    <li><a href="#">Social Media Clips</a></li>
+                    <li><a href="#">Trailer Consultation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Film Street, Cinema City</p>
+                <p><i class="fas fa-phone"></i> +94701235187</p>
+                <p><i class="fas fa-envelope"></i> info@trailercraft.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p id="footer-text">© 2023 TrailerCraft. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Language content
+        const languageContent = {
+            en: {
+                formTitle: "Request Trailer Creation",
+                nameLabel: "Your Name",
+                emailLabel: "Email Address",
+                filmTitleLabel: "Film Title",
+                filmLengthLabel: "Film Length (minutes)",
+                trailerLengthLabel: "Desired Trailer Length",
+                filmDetailsLabel: "Film Details/Description",
+                specialRequestsLabel: "Special Requests/Style Preferences",
+                budgetLabel: "Budget Range",
+                commentsLabel: "Additional Comments",
+                submitBtn: "Submit Request",
+                commentsTitle: "Customer Comments",
+                commentLabel: "Leave a Comment",
+                commentBtn: "Post Comment",
+                footerText: "© 2023 TrailerCraft. All rights reserved."
+            },
+            si: {
+                formTitle: "ට්‍රේලර් නිර්මාණ සේවා ඉල්ලීම",
+                nameLabel: "ඔබේ නම",
+                emailLabel: "ඊමේල් ලිපිනය",
+                filmTitleLabel: "චිත්‍රපට නාමය",
+                filmLengthLabel: "චිත්‍රපට දිග (මිනිත්තු)",
+                trailerLengthLabel: "අවශ්‍ය ට්‍රේලර් දිග",
+                filmDetailsLabel: "චිත්‍රපටයේ විස්තර",
+                specialRequestsLabel: "විශේෂ ඉල්ලීම්/ශෛලීය අභිප්‍රේත",
+                budgetLabel: "අයවැය පරාසය",
+                commentsLabel: "අමතර අදහස්",
+                submitBtn: "ඉල්ලීම යොමු කරන්න",
+                commentsTitle: "පාරිභෝගික අදහස්",
+                commentLabel: "අදහස් දක්වන්න",
+                commentBtn: "අදහස් පළ කරන්න",
+                footerText: "© 2023 ට්‍රේලර්ක්‍රාෆ්ට්. සියලුම හිමිකම් ඇවිරිණි."
+            }
+        };
+        
+        // Change language function
+        function changeLanguage(lang) {
+            // Update active button
+            document.querySelectorAll('.language-toggle button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update all text elements
+            document.getElementById('form-title').textContent = languageContent[lang].formTitle;
+            document.getElementById('name-label').textContent = languageContent[lang].nameLabel;
+            document.getElementById('email-label').textContent = languageContent[lang].emailLabel;
+            document.getElementById('film-title-label').textContent = languageContent[lang].filmTitleLabel;
+            document.getElementById('film-length-label').textContent = languageContent[lang].filmLengthLabel;
+            document.getElementById('trailer-length-label').textContent = languageContent[lang].trailerLengthLabel;
+            document.getElementById('film-details-label').textContent = languageContent[lang].filmDetailsLabel;
+            document.getElementById('special-requests-label').textContent = languageContent[lang].specialRequestsLabel;
+            document.getElementById('budget-label').textContent = languageContent[lang].budgetLabel;
+            document.getElementById('comments-label').textContent = languageContent[lang].commentsLabel;
+            document.getElementById('submit-btn').textContent = languageContent[lang].submitBtn;
+            document.getElementById('comments-title').textContent = languageContent[lang].commentsTitle;
+            document.getElementById('comment-label').textContent = languageContent[lang].commentLabel;
+            document.getElementById('comment-btn').textContent = languageContent[lang].commentBtn;
+            document.getElementById('footer-text').textContent = languageContent[lang].footerText;
+        }
+        
+        // Form submission
+        document.getElementById('trailer-request-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your request! We will contact you soon.');
+            this.reset();
+        });
+        
+        // Comment submission
+        document.getElementById('comment-btn').addEventListener('click', function() {
+            const commentText = document.getElementById('comment-text').value;
+            if (commentText.trim() !== '') {
+                const commentList = document.querySelector('.comment-list');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment';
+                
+                // Create random user initials
+                const initials = String.fromCharCode(65 + Math.floor(Math.random() * 26)) + 
+                                String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                
+                newComment.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <div class="user-img">${initials}</div>
+                            <h4>Anonymous User</h4>
+                        </div>
+                        <span class="comment-date">${new Date().toLocaleDateString()}</span>
+                    </div>
+                    <p class="comment-text">${commentText}</p>
+                `;
+                
+                commentList.prepend(newComment);
+                document.getElementById('comment-text').value = '';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

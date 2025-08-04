@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Trailers - TrailerCraft</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #e94560;
+      --primary-dark: #d13354;
+      --secondary: #1a1a2e;
+      --accent: #d5d75f;
+      --light: #f4f4f4;
+      --gray: #808080;
+      --white: #ffffff;
+      --dark-bg: #181818;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Arial', sans-serif;
+    }
+    
+    body {
+      font-family: 'Poppins', 'Arial', sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+        
+    /* Navigation */
+    .navbar {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .nav-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo i {
+      color: #e94560;
+      margin-right: 10px;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin-left: 2rem;
+    }
+    
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    .nav-links a:hover {
+      color: #e94560;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #e94560;
+      bottom: -5px;
+      left: 0;
+      transition: width 0.3s;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    .main-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 2rem auto;
+      flex: 1;
+    }
+
+    /* Trailer Gallery Section */
+    .trailer-section {
+      margin: 3rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .trailer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .trailer-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .trailer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .trailer-thumbnail {
+      position: relative;
+      padding-top: 56.25%; /* 16:9 aspect ratio */
+      overflow: hidden;
+    }
+
+    .trailer-thumbnail img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .trailer-card:hover .trailer-thumbnail img {
+      transform: scale(1.1);
+    }
+
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--white);
+      font-size: 3rem;
+      opacity: 0.8;
+      transition: all 0.3s;
+    }
+
+    .trailer-card:hover .play-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .trailer-info {
+      padding: 1.5rem;
+    }
+
+    .trailer-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+    }
+
+    .trailer-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .trailer-description {
+      color: #666;
+      margin-bottom: 1.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Add Trailer Section */
+    .add-trailer {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--gray);
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Trailer Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      width: 80%;
+      max-width: 900px;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1rem;
+    }
+
+    /* Trailer View Section */
+    .trailer-view {
+      margin-top: 2rem;
+    }
+
+    .trailer-container {
+      position: relative;
+      padding-top: 56.25%; /* 16:9 aspect ratio */
+      margin-bottom: 2rem;
+    }
+
+    .trailer-player {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+    }
+
+    .movie-info {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .movie-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+    }
+
+    .movie-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--gray);
+      flex-wrap: wrap;
+    }
+
+    .movie-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .rating {
+      color: #46d369;
+      font-weight: bold;
+    }
+
+    .movie-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: rgba(109, 109, 110, 0.7);
+      color: white;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid rgba(0,0,0,0.2);
+      color: var(--secondary);
+    }
+
+    .movie-description {
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a2e;
+      color: var(--white);
+      padding: 3rem 0 1rem;
+      width: 100%;
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+    
+    .footer-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .footer-col h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--primary);
+    }
+    
+    .footer-col p {
+      margin-bottom: 1rem;
+      color: #bbb;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+    
+    .footer-links a {
+      color: #bbb;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: var(--white);
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #bbb;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .trailer-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+
+      .movie-actions {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 1.5rem;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-film"></i>
+        <span>TrailerCraft</span>
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="view.html" class="active">Trailers</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#request">Request</a></li>
+         <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Add New Trailer Section -->
+    <section class="add-trailer">
+      <h2 class="section-title">Add New Trailer</h2>
+      <form id="trailer-form">
+        <div class="form-group">
+          <label for="trailer-title">Title</label>
+          <input type="text" id="trailer-title" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="trailer-thumbnail">Thumbnail URL</label>
+          <input type="url" id="trailer-thumbnail" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="trailer-video">Video URL</label>
+          <input type="url" id="trailer-video" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="trailer-year">Release Year</label>
+          <input type="number" id="trailer-year" min="1900" max="2030" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="trailer-genre">Genre</label>
+          <select id="trailer-genre" required>
+            <option value="">Select Genre</option>
+            <option value="Action">Action</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Horror">Horror</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Thriller">Thriller</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="trailer-duration">Duration (minutes)</label>
+          <input type="number" id="trailer-duration" min="1" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="trailer-description">Description</label>
+          <textarea id="trailer-description" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Add Trailer</button>
+      </form>
+    </section>
+
+    <!-- Trailer Gallery Section -->
+    <section class="trailer-section">
+      <h2 class="section-title">Latest Trailers</h2>
+      <div class="trailer-grid" id="trailer-container">
+        <!-- Trailers will be added here dynamically -->
+      </div>
+    </section>
+
+    <!-- Trailer View Section (hidden by default) -->
+    <section class="trailer-view" id="trailer-view" style="display: none;">
+      <div class="trailer-container">
+        <div class="trailer-player">
+          <video id="selected-trailer" controls style="width: 100%; height: 100%">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+      
+      <div class="movie-info" id="movie-info">
+        <h1 class="movie-title" id="view-title">Movie Title</h1>
+        
+        <div class="movie-meta" id="view-meta">
+          <span class="rating"><i class="fas fa-star"></i> 8.7/10</span>
+          <span><i class="fas fa-calendar-alt"></i> Release: 2023</span>
+          <span><i class="fas fa-clock"></i> 2h 18m</span>
+          <span><i class="fas fa-tag"></i> Genre</span>
+        </div>
+        
+        <div class="movie-actions">
+          <button class="btn btn-primary">
+            <i class="fas fa-play"></i> Watch Now
+          </button>
+          <button class="btn btn-secondary">
+            <i class="fas fa-plus"></i> My List
+          </button>
+          <button class="btn btn-outline">
+            <i class="fas fa-share"></i> Share
+          </button>
+          <button class="btn btn-outline" id="back-to-gallery">
+            <i class="fas fa-arrow-left"></i> Back to Gallery
+          </button>
+        </div>
+        
+        <p class="movie-description" id="view-description">
+          Movie description goes here.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-container">
+        <div class="footer-col">
+          <h3>TrailerCraft</h3>
+          <p>Professional trailer creation services for filmmakers of all levels. We help bring your vision to the screen.</p>
+        </div>
+      
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="view.html">Trailers</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#request">Request Form</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="#">Theatrical Trailers</a></li>
+          <li><a href="#">Teaser Trailers</a></li>
+          <li><a href="#">TV Spots</a></li>
+          <li><a href="#">Social Media Clips</a></li>
+          <li><a href="#">Trailer Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Film Street, Cinema City</p>
+        <p><i class="fas fa-phone"></i> +94701235187</p>
+        <p><i class="fas fa-envelope"></i> info@trailercraft.com</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2023 TrailerCraft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sample trailer data
+    let trailers = [
+      {
+        id: 1,
+        title: "Galactic Odyssey",
+        thumbnail: "galaxy.jpg",
+        videoUrl: "resources/trailer.mp4",
+        year: 2023,
+        genre: "Sci-Fi",
+        duration: 138,
+        description: "In a dystopian future where humanity is on the brink of extinction, a group of rebels discovers a secret that could change the course of history."
+      },
+      {
+        id: 2,
+        title: "Shadow Protocol",
+        thumbnail: "action.jpg",
+        videoUrl: "https://example.com/trailers/shadow-protocol.mp4",
+        year: 2023,
+        genre: "Action",
+        duration: 125,
+        description: "An elite team of operatives must uncover a conspiracy that threatens global security in this high-octane action thriller."
+      },
+      {
+        id: 3,
+        title: "Echoes of Time",
+        thumbnail: "images.jpg",
+        videoUrl: "https://example.com/trailers/echoes-of-time.mp4",
+        year: 2023,
+        genre: "Drama",
+        duration: 112,
+        description: "A poignant story about love, loss, and the moments that define our lives across different timelines."
+      }
+    ];
+
+    // DOM Elements
+    const trailerForm = document.getElementById('trailer-form');
+    const trailerContainer = document.getElementById('trailer-container');
+    const trailerView = document.getElementById('trailer-view');
+    const gallerySection = document.querySelector('.trailer-section');
+    const selectedTrailer = document.getElementById('selected-trailer');
+    const viewTitle = document.getElementById('view-title');
+    const viewMeta = document.getElementById('view-meta');
+    const viewDescription = document.getElementById('view-description');
+    const backToGallery = document.getElementById('back-to-gallery');
+
+    // Display trailers in gallery
+    function displayTrailers() {
+      trailerContainer.innerHTML = '';
+      
+      trailers.forEach(trailer => {
+        const trailerCard = document.createElement('div');
+        trailerCard.className = 'trailer-card';
+        trailerCard.innerHTML = `
+          <div class="trailer-thumbnail">
+            <img src="${trailer.thumbnail}" alt="${trailer.title}">
+            <div class="play-icon">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+          <div class="trailer-info">
+            <h3 class="trailer-title">${trailer.title} (${trailer.year})</h3>
+            <div class="trailer-meta">
+              <span>${trailer.genre}</span>
+              <span>${Math.floor(trailer.duration / 60)}h ${trailer.duration % 60}m</span>
+            </div>
+            <p class="trailer-description">${trailer.description}</p>
+            <button class="btn watch-btn" data-id="${trailer.id}">Watch Trailer</button>
+          </div>
+        `;
+        
+        trailerContainer.appendChild(trailerCard);
+      });
+
+      // Add event listeners to watch buttons
+      document.querySelectorAll('.watch-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const trailerId = parseInt(this.getAttribute('data-id'));
+          const trailer = trailers.find(t => t.id === trailerId);
+          
+          if (trailer) {
+            // Show the trailer view and hide gallery
+            gallerySection.style.display = 'none';
+            trailerView.style.display = 'block';
+            
+            // Set the trailer video and info
+            selectedTrailer.src = trailer.videoUrl;
+            viewTitle.textContent = `${trailer.title} (${trailer.year})`;
+            viewDescription.textContent = trailer.description;
+            
+            // Update meta info
+            viewMeta.innerHTML = `
+              <span class="rating"><i class="fas fa-star"></i> 8.7/10</span>
+              <span><i class="fas fa-calendar-alt"></i> Release: ${trailer.year}</span>
+              <span><i class="fas fa-clock"></i> ${Math.floor(trailer.duration / 60)}h ${trailer.duration % 60}m</span>
+              <span><i class="fas fa-tag"></i> ${trailer.genre}</span>
+            `;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    // Add new trailer
+    trailerForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const newTrailer = {
+        id: trailers.length > 0 ? Math.max(...trailers.map(t => t.id)) + 1 : 1,
+        title: document.getElementById('trailer-title').value,
+        thumbnail: document.getElementById('trailer-thumbnail').value,
+        videoUrl: document.getElementById('trailer-video').value,
+        year: parseInt(document.getElementById('trailer-year').value),
+        genre: document.getElementById('trailer-genre').value,
+        duration: parseInt(document.getElementById('trailer-duration').value),
+        description: document.getElementById('trailer-description').value
+      };
+      
+      trailers.push(newTrailer);
+      displayTrailers();
+      trailerForm.reset();
+      
+      // Scroll to the newly added trailer
+      setTimeout(() => {
+        const lastCard = document.querySelector('.trailer-card:last-child');
+        lastCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    });
+
+    // Back to gallery button
+    backToGallery.addEventListener('click', function() {
+      gallerySection.style.display = 'block';
+      trailerView.style.display = 'none';
+      selectedTrailer.pause();
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+      mobileMenuBtn.innerHTML = navLinks.classList.contains('show') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    // Initialize the page
+    displayTrailers();
+  </script>
+</body>
+</html>
